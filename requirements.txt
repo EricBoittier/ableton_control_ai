@@ -6,3 +6,7 @@ python-osc>=1.8.0
 # Computer vision and face detection
 opencv-python>=4.8.0
 numpy>=1.24.0
+
+# Audio capture and analysis (listening HUD)
+sounddevice>=0.4.6
+librosa>=0.10.0

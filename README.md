@@ -8,12 +8,14 @@ Control Ableton Live using AI and computer vision - including facial expression 
 
 - **OSC Control**: Send commands to Ableton Live via OSC protocol
 - **Facial Expression Scene Controller**: Register facial expressions to trigger different scenes in Ableton
+- **Audio Listening HUD** (`acai --mode audio`): BPM, key, meter hint, tuner, and an AR-style waveform overlay on the webcam feed
 
 ## Requirements
 
 - Python 3.8+
 - Ableton Live with [AbletonOSC](https://github.com/ideoforms/AbletonOSC) installed
-- Webcam for facial expression detection
+- Webcam for facial expression detection and the audio HUD
+- Optional: `sounddevice` and `librosa` for `--mode audio` (see `requirements.txt`)
 
 ## Installation
 
@@ -66,6 +68,16 @@ python scripts/face_scene_controller.py
 - Register expressions in consistent lighting
 - Adjust `SIMILARITY_THRESHOLD` and other tunables in `acai/utils.py` (see [docs/README.md](docs/README.md))
 - Expressions are saved to `registered_expressions.json` (working directory) and persist between sessions
+
+### Audio Listening HUD
+
+Analyze incoming audio from the microphone (BPM, key, best-effort time signature, monophonic tuner) with a perspective-warped live waveform on the camera image:
+
+```bash
+acai --mode audio
+```
+
+See [docs/README.md](docs/README.md) for flags (`--device`, `--camera`, `--analysis-interval`), on-screen controls, and analyzer limitations.
 
 ### Basic Scene Firing
 
