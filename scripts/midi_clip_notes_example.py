@@ -46,7 +46,8 @@ def _query_num_tracks(
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="AbletonOSC example: new MIDI track, MIDI clip, and notes."
+        description="AbletonOSC example: new MIDI track, MIDI clip, and notes.",
+        epilog="Without --create-track, --track must refer to a MIDI track (not audio).",
     )
     parser.add_argument(
         "--listen-port",

@@ -46,6 +46,17 @@ The controller uses messages such as:
 
 Scene rows are **0-based** in code (keys **1–9** map to scenes **0–8** in the face UI).
 
+### Example: MIDI track, empty clip, and notes
+
+The script [`scripts/midi_clip_notes_example.py`](../scripts/midi_clip_notes_example.py) demonstrates:
+
+- **`/live/song/create_midi_track`** — optional; appends a MIDI track (`-1` index) and queries **`/live/song/get/num_tracks`** to learn the new track index.
+- **`/live/clip_slot/create_clip`** — creates a MIDI clip of a given length (beats) in an **empty** session slot.
+- **`/live/clip/add/notes`** — appends MIDI notes (`pitch`, `start_time`, `duration`, `velocity`, `mute` per note, after `track_id` and `clip_id`).
+- **`/live/clip_slot/fire`** — optional launch of the clip after editing.
+
+Run from the repo root with dependencies installed (`pip install -r requirements.txt` and `pip install -e .`). Details and flags are in the script docstring.
+
 ---
 
 ## Command-line interface
