@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling>=1.18.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "acai"
+version = "0.1.0"
+description = "Control Ableton Live using OSC and computer vision (facial expression scene triggers)."
+readme = "README.md"
+requires-python = ">=3.8"
+authors = [{ name = "ACAI contributors" }]
+keywords = ["ableton", "osc", "computer-vision", "opencv", "music"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Sound/Audio",
+]
+dependencies = [
+    "numpy>=1.24.0",
+    "opencv-python>=4.8.0",
+    "python-osc>=1.8.0",
+]
+
+[project.scripts]
+acai = "acai.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ericboittier/ableton_control_ai"
+Documentation = "https://github.com/ericboittier/ableton_control_ai/blob/main/docs/README.md"
+
+[tool.hatch.build.targets.sdist]
+include = ["/acai"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["acai"]
+
+[tool.uv]
+package = true
