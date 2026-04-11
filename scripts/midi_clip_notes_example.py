@@ -21,11 +21,19 @@ Usage::
 from __future__ import annotations
 
 import argparse
+import sys
 import time
+from pathlib import Path
 
 from pythonosc import udp_client
 from pythonosc.dispatcher import Dispatcher
 from pythonosc.osc_server import BlockingOSCUDPServer
+
+# Repo root on sys.path so this script runs with ``uv run python scripts/...`` even when
+# editable installs are ineffective (e.g. macOS UF_HIDDEN on *.pth in .venv/site-packages).
+_ROOT = str(Path(__file__).resolve().parents[1])
+if _ROOT not in sys.path:
+    sys.path.insert(0, _ROOT)
 
 from acai.utils import LIVE_IP, LIVE_IN_PORT, PY_LISTEN_PORT
 

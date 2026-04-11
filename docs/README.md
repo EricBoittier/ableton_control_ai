@@ -1,6 +1,6 @@
 # ACAI package documentation
 
-**ACAI** (`acai` on PyPI via `setup.py`) is a small Python toolkit for driving **Ableton Live** over **OSC** (with [AbletonOSC](https://github.com/ideoforms/AbletonOSC)) and optionally controlling **scene launch** from a **webcam** using **face-based expression templates**.
+**ACAI** (`acai`, build metadata in `pyproject.toml`) is a small Python toolkit for driving **Ableton Live** over **OSC** (with [AbletonOSC](https://github.com/ideoforms/AbletonOSC)) and optionally controlling **scene launch** from a **webcam** using **face-based expression templates**.
 
 This document describes installation, configuration, the command-line entry point, and the public Python modules under `acai/`.
 
@@ -11,7 +11,7 @@ This document describes installation, configuration, the command-line entry poin
 - **Python** 3.8+ (use a venv in practice).
 - **Ableton Live** with **AbletonOSC** installed and running.
 - **Webcam** for the face scene controller.
-- Dependencies (see `requirements.txt` / `setup.py`): `opencv-python`, `numpy`, `python-osc`.
+- Dependencies (see `requirements.txt` / `pyproject.toml`): `opencv-python`, `numpy`, `python-osc`.
 
 ---
 
@@ -27,6 +27,18 @@ pip install -e .
 ```
 
 This installs the `acai` console script (see below).
+
+### macOS: editable install and `import acai`
+
+On some macOS setups, files under `.venv` get the **hidden** (`UF_HIDDEN`) flag. Python 3.12+ then **ignores** matching `*.pth` files in `site-packages`, so **`pip install -e .` / `uv pip install -e .` looks successful but `import acai` fails** (for example when using another working directory).
+
+**Fix (pick one):**
+
+- Clear the flag on the editable path hook, then restart the shell:  
+  `chflags nohidden .venv/lib/python*/site-packages/__editable__*.pth`
+- Or run with the repo on `PYTHONPATH`:  
+  `PYTHONPATH=. uv run python scripts/midi_clip_notes_example.py --help`
+- Example scripts under `scripts/` that import `acai` also prepend the repo root to `sys.path` so they work without a working `.pth`.
 
 ---
 

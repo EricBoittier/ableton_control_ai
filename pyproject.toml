@@ -1,6 +1,6 @@
 [build-system]
-requires = ["hatchling>=1.18.0"]
-build-backend = "hatchling.build"
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
 
 [project]
 name = "acai"
@@ -20,6 +20,7 @@ classifiers = [
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Multimedia :: Sound/Audio",
 ]
 dependencies = [
@@ -35,11 +36,9 @@ acai = "acai.cli:main"
 Homepage = "https://github.com/ericboittier/ableton_control_ai"
 Documentation = "https://github.com/ericboittier/ableton_control_ai/blob/main/docs/README.md"
 
-[tool.hatch.build.targets.sdist]
-include = ["/acai"]
-
-[tool.hatch.build.targets.wheel]
-packages = ["acai"]
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["acai*"]
 
 [tool.uv]
 package = true

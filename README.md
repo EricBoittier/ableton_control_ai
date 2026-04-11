@@ -22,6 +22,8 @@ pip install -r requirements.txt
 pip install -e .   # installs the `acai` package and console script
 ```
 
+With **uv**, use `uv pip install -e .` (or `uv sync` if you use uv’s project workflow). On **macOS**, if `import acai` still fails after an editable install, the `.pth` in `.venv` may be marked hidden—see [docs/README.md](docs/README.md#macos-editable-install-and-import-acai).
+
 ## Usage
 
 ### Face Scene Controller (recommended)
