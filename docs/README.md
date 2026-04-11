@@ -1,0 +1,173 @@
+# ACAI package documentation
+
+**ACAI** (`acai` on PyPI via `setup.py`) is a small Python toolkit for driving **Ableton Live** over **OSC** (with [AbletonOSC](https://github.com/ideoforms/AbletonOSC)) and optionally controlling **scene launch** from a **webcam** using **face-based expression templates**.
+
+This document describes installation, configuration, the command-line entry point, and the public Python modules under `acai/`.
+
+---
+
+## Requirements
+
+- **Python** 3.8+ (use a venv in practice).
+- **Ableton Live** with **AbletonOSC** installed and running.
+- **Webcam** for the face scene controller.
+- Dependencies (see `requirements.txt` / `setup.py`): `opencv-python`, `numpy`, `python-osc`.
+
+---
+
+## Installation
+
+From the repository root (editable install is convenient while developing):
+
+```bash
+python -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+pip install -e .
+```
+
+This installs the `acai` console script (see below).
+
+---
+
+## Ableton Live and OSC
+
+1. Install [AbletonOSC](https://github.com/ideoforms/AbletonOSC) in Ableton and ensure it is active.
+2. Match **host** and **ports** to the constants in `acai/utils.py` (defaults below). AbletonOSC typically listens on port **11000**; the package uses a local UDP server on **11001** briefly when probing track names.
+
+The controller uses messages such as:
+
+| Message | Purpose |
+|--------|---------|
+| `/live/song/get/track_names` | Connection check; populates internal track list |
+| `/live/clip_slot/fire` | Fire clip at `(track_index, scene_row)` for each track |
+| `/live/tempo/set` | Set project tempo |
+| `/live/time_signature/set` | Set time signature |
+
+Scene rows are **0-based** in code (keys **1–9** map to scenes **0–8** in the face UI).
+
+---
+
+## Command-line interface
+
+After `pip install -e .`, run:
+
+```bash
+acai [--mode detect|fire]
+```
+
+- **`--mode`** is parsed for future use; the current implementation always runs the **face scene controller** (`FaceSceneController.run()`). Treat **`detect`** as the supported workflow today.
+
+Equivalent from source:
+
+```bash
+python -m acai.cli
+```
+
+Legacy scripts under `scripts/` (e.g. `face_scene_controller.py`) may duplicate logic; prefer **`acai`** / `acai.visual.controller` for the maintained pipeline.
+
+---
+
+## Face scene controller (user workflow)
+
+1. Start Ableton with AbletonOSC; optionally arrange clips in scenes **0–8**.
+2. Run `acai` (or instantiate `FaceSceneController` in Python).
+3. **Registration mode** (default): hold a clear expression, press **1–9** to bind the current face template to scene **0–8**.
+4. Press **d** to toggle **detection mode** (requires at least one registered expression). When a live template matches above the similarity threshold, the matching scene is fired (subject to cooldown).
+5. **c** clears registrations and deletes saved files; **q** quits.
+
+On-screen UI shows registration vs detection mode, face detection status, Ableton connection vs demo mode, and a 3×3 expression bank with live similarity hints in detection mode.
+
+---
+
+## Configuration
+
+All tunables used by the face pipeline and OSC defaults live in **`acai/utils.py`**:
+
+| Constant | Role |
+|----------|------|
+| `LIVE_IP` | Ableton / OSC target host (default `127.0.0.1`) |
+| `LIVE_IN_PORT` | Port AbletonOSC listens on (default `11000`) |
+| `PY_LISTEN_PORT` | Local port for the short OSC listen during `connect()` (default `11001`) |
+| `SIMILARITY_THRESHOLD` | Minimum match score (0–1) to trigger a scene |
+| `DETECTION_COOLDOWN` | Minimum seconds between scene fires |
+| `SMOOTHING_FRAMES` | deque length for temporal smoothing of face features |
+| `FACE_SIZE` | Edge length (pixels) of normalized grayscale face patch for comparison |
+| `THUMBNAIL_SIZE` | `(width, height)` for saved/UI thumbnails |
+| `EXPRESSIONS_FILE` | JSON path for registered feature vectors |
+| `THUMBNAILS_DIR` | Directory for `scene_<n>.png` thumbnails |
+
+Change these in **`acai/utils.py`** and restart the app.
+
+---
+
+## Persistence
+
+- **`registered_expressions.json`** (path from `EXPRESSIONS_FILE`, usually the process **current working directory**): scene index → serialized feature arrays.
+- **`expression_thumbnails/`**: optional PNG per scene for the UI bank.
+
+`FaceSceneController` loads these on startup and saves after each registration; **c** removes the JSON file and deletes the thumbnails directory.
+
+---
+
+## Python API reference
+
+### `acai.utils`
+
+Module-level constants only (no classes). Import the names you need for custom scripts; prefer not to duplicate OSC ports across the codebase.
+
+### `acai.ableton.controller.AbletonController`
+
+OSC client wrapper for AbletonOSC.
+
+- **`__init__()`** — Creates `SimpleUDPClient` to `LIVE_IP` / `LIVE_IN_PORT`; `connected` is `False` until `connect()` succeeds.
+- **`connect() -> bool`** — Sends `/live/song/get/track_names`, waits for a reply on `PY_LISTEN_PORT`, fills `track_names`. On failure, prints a message and runs in **demo mode** (`fire_scene` only logs).
+- **`fire_scene(scene_row: int)`** — For each track index in `range(len(self.track_names))`, sends `/live/clip_slot/fire` with `[track_index, scene_row]`.
+- **`set_tempo(tempo)`** — `/live/tempo/set`.
+- **`set_time_signature(time_signature)`** — `/live/time_signature/set` (shape depends on AbletonOSC expectations).
+
+### `acai.visual.detection.FacialExpressionDetector`
+
+Face detection and feature extraction using OpenCV Haar cascades.
+
+- **`detect_face(frame) -> tuple \| None`** — `(x, y, w, h)` of the largest face, or `None`.
+- **`extract_face_features(frame, face_rect) -> ndarray \| None`** — Grayscale, resized, equalized, blurred patch normalized to **0–1** float32, shape `(FACE_SIZE, FACE_SIZE)`.
+- **`extract_face_thumbnail(frame, face_rect) -> ndarray \| None`** — BGR thumbnail for UI, size `THUMBNAIL_SIZE`.
+- **`compare_expressions(features1, features2) -> float`** — Similarity in **\[0, 1\]** via normalized cross-correlation mapped from \[-1, 1\].
+- **`draw_face_rect(frame, face_rect, ...)`** — Draws the detection rectangle.
+
+### `acai.visual.controller.FaceSceneController`
+
+High-level application: webcam loop, registration/detection modes, persistence, UI overlay, and `AbletonController` integration.
+
+Key methods:
+
+- **`load_expressions()` / `save_expressions()`** — JSON + thumbnails.
+- **`register_expression(scene_num, features, thumbnail)`** — Updates memory and saves.
+- **`find_matching_expression(current_features) -> (scene_num \| None, similarity)`** — Best match over registered scenes; fills `current_similarity` for the UI.
+- **`get_smoothed_features(features)`** — Rolling mean over recent frames (needs at least 3 frames before averaging).
+- **`run()`** — Full interactive session (connect, load expressions, camera loop, keyboard handling).
+
+---
+
+## Architecture (summary)
+
+```mermaid
+flowchart LR
+  Webcam[Webcam] --> OpenCV[OpenCV Haar face]
+  OpenCV --> Features[Normalized face patch]
+  Features --> Match[Compare to registered templates]
+  Match --> OSC[AbletonController OSC]
+  OSC --> Live[Ableton Live + AbletonOSC]
+```
+
+---
+
+## Troubleshooting
+
+- **“Could not open webcam”** — Check camera permissions and index `0` in `FaceSceneController.run()`; change if you use an external camera.
+- **Ableton stays in “DEMO MODE”** — Ableton not reachable: confirm Live is running, AbletonOSC is on, and firewall allows UDP to `LIVE_IN_PORT` / from `PY_LISTEN_PORT`.
+- **Scenes never fire** — Raise/lower `SIMILARITY_THRESHOLD`, register exaggerated consistent expressions, and ensure scene rows exist with clips in Live.
+- **Wrong scene index** — Remember **key1 → scene 0**, …, **key 9 → scene 8**.
+
+For project-level overview and historical script examples, see the repository **[README.md](../README.md)**.

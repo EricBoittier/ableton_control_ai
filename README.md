@@ -2,6 +2,8 @@
 
 Control Ableton Live using AI and computer vision - including facial expression recognition to trigger scenes.
 
+**Package documentation:** [docs/README.md](docs/README.md) (installation, configuration, CLI, Python API, OSC, troubleshooting).
+
 ## Features
 
 - **OSC Control**: Send commands to Ableton Live via OSC protocol
@@ -17,16 +19,29 @@ Control Ableton Live using AI and computer vision - including facial expression 
 
 ```bash
 pip install -r requirements.txt
+pip install -e .   # installs the `acai` package and console script
 ```
 
 ## Usage
 
-### Face Scene Controller
+### Face Scene Controller (recommended)
 
 Control Ableton scenes using your facial expressions:
 
 ```bash
-python face_scene_controller.py
+acai
+```
+
+Or run the package module:
+
+```bash
+python -m acai.cli
+```
+
+Legacy standalone script (may duplicate older logic):
+
+```bash
+python scripts/face_scene_controller.py
 ```
 
 **Controls:**
@@ -47,8 +62,8 @@ python face_scene_controller.py
 **Tips:**
 - Use distinct, exaggerated expressions for better recognition
 - Register expressions in consistent lighting
-- The similarity threshold can be adjusted in the code (`SIMILARITY_THRESHOLD`)
-- Expressions are saved to `registered_expressions.json` and persist between sessions
+- Adjust `SIMILARITY_THRESHOLD` and other tunables in `acai/utils.py` (see [docs/README.md](docs/README.md))
+- Expressions are saved to `registered_expressions.json` (working directory) and persist between sessions
 
 ### Basic Scene Firing
 
@@ -60,15 +75,15 @@ python fire_scenes_example.py
 
 ## Configuration
 
-Edit the following constants in the scripts as needed:
+Edit **`acai/utils.py`** (single source of truth for the packaged app):
 
 ```python
 LIVE_IP = "127.0.0.1"      # Ableton Live IP address
 LIVE_IN_PORT = 11000       # AbletonOSC input port
 PY_LISTEN_PORT = 11001     # Python listening port
 
-# Face controller specific
-SIMILARITY_THRESHOLD = 0.85  # Expression match threshold (0-1)
+# Face controller specific (defaults may differ; check the file)
+SIMILARITY_THRESHOLD = 0.70  # Expression match threshold (0-1)
 DETECTION_COOLDOWN = 1.0     # Seconds between scene triggers
 ```
 
