@@ -69,6 +69,17 @@ The script [`scripts/midi_clip_notes_example.py`](../scripts/midi_clip_notes_exa
 
 Run from the repo root with dependencies installed (`pip install -r requirements.txt` and `pip install -e .`). Details and flags are in the script docstring.
 
+### Drum-machine beats (JSON → specific MIDI track)
+
+- Example patterns live in [`beats/`](../beats/) (GM-style pitches for kick/snare/hat).
+- [`scripts/send_beat_json.py`](../scripts/send_beat_json.py) loads a file and writes it to **`--track`** / **`--slot`** (empty slot on a **MIDI** track, e.g. Drum Rack):
+
+```bash
+python scripts/send_beat_json.py beats/four_on_the_floor.json --track 0 --slot 0
+```
+
+Helpers: **`acai.music.load_beat_json`**, **`acai.music.send_beat_to_clip`**.
+
 ---
 
 ## Command-line interface
@@ -138,6 +149,15 @@ Change these in **`acai/utils.py`** and restart the app.
 ### `acai.utils`
 
 Module-level constants only (no classes). Import the names you need for custom scripts; prefer not to duplicate OSC ports across the codebase.
+
+### `acai.music`
+
+JSON beat patterns and Ableton clip writes (no `pythonosc` import at module load; pass a `SimpleUDPClient` into `send_beat_to_clip`).
+
+- **`load_beat_json(path)`** — Parse beat JSON (`notes` required).
+- **`notes_to_osc_flat(notes)`** — Flatten for `/live/clip/add/notes`.
+- **`clip_length_for_beat(beat, notes)`** — Clip length in beats.
+- **`send_beat_to_clip(client, track_index, slot_index, beat, fire=..., pause=...)`** — `create_clip`, `add/notes`, optional `fire`.
 
 ### `acai.ableton.controller.AbletonController`
 

@@ -1,0 +1,17 @@
+{
+  "name": "four_on_the_floor",
+  "description": "1-bar house groove. GM drum map: 36 kick, 39 hand clap, 42 closed hi-hat.",
+  "clip_length_beats": 4.0,
+  "notes": [
+    { "pitch": 36, "start": 0.0, "duration": 0.15, "velocity": 120 },
+    { "pitch": 36, "start": 1.0, "duration": 0.15, "velocity": 115 },
+    { "pitch": 36, "start": 2.0, "duration": 0.15, "velocity": 115 },
+    { "pitch": 36, "start": 3.0, "duration": 0.15, "velocity": 120 },
+    { "pitch": 39, "start": 1.0, "duration": 0.08, "velocity": 95 },
+    { "pitch": 39, "start": 3.0, "duration": 0.08, "velocity": 95 },
+    { "pitch": 42, "start": 0.5, "duration": 0.06, "velocity": 72 },
+    { "pitch": 42, "start": 1.5, "duration": 0.06, "velocity": 74 },
+    { "pitch": 42, "start": 2.5, "duration": 0.06, "velocity": 72 },
+    { "pitch": 42, "start": 3.5, "duration": 0.06, "velocity": 74 }
+  ]
+}
