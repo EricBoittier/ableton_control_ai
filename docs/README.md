@@ -111,7 +111,7 @@ Example (audio HUD):
 acai --mode audio
 ```
 
-Legacy scripts under `scripts/` (e.g. `face_scene_controller.py`) may duplicate logic; prefer **`acai`** / `acai.visual` for the maintained pipeline.
+Standalone examples live under `scripts/`; the maintained pipeline is **`acai`** / `acai.visual`.
 
 ---
 

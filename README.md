@@ -42,12 +42,6 @@ Or run the package module:
 python -m acai.cli
 ```
 
-Legacy standalone script (may duplicate older logic):
-
-```bash
-python scripts/face_scene_controller.py
-```
-
 **Controls:**
 - **1-9**: Register your current facial expression for scene 0-8
 - **d**: Toggle detection mode (starts recognizing expressions and firing scenes)
@@ -84,7 +78,7 @@ See [docs/README.md](docs/README.md) for flags (`--device`, `--camera`, `--analy
 Fire scenes programmatically:
 
 ```bash
-python fire_scenes_example.py
+python scripts/fire_scenes_example.py
 ```
 
 ## Configuration
