@@ -5,53 +5,60 @@ from pythonosc.osc_server import BlockingOSCUDPServer
 
 
 class AbletonController:
-    """Handles OSC communication with Ableton Live."""
-    
+    """Handles OSC communication with Ableton Live (via AbletonOSC)."""
+
     def __init__(self):
         self.track_names = []
         self.client = udp_client.SimpleUDPClient(LIVE_IP, LIVE_IN_PORT)
         self.connected = False
-        
+
     def connect(self):
-        """Attempt to connect and get track names from Ableton."""
+        """Check that AbletonOSC answers, then fetch the track names.
+
+        A set with no tracks still counts as connected.
+        """
+        replies = {}
+
+        def on_reply(addr, *args):
+            replies[addr] = list(args)
+
         try:
             dispatcher = Dispatcher()
-            dispatcher.map("/live/song/get/track_names", self._on_track_names)
-            
-            # Use a short timeout for connection check
-            server = BlockingOSCUDPServer(("0.0.0.0", PY_LISTEN_PORT), dispatcher)
+            dispatcher.map("/live/test", on_reply)
+            dispatcher.map("/live/song/get/track_names", on_reply)
+
+            server = BlockingOSCUDPServer(("127.0.0.1", PY_LISTEN_PORT), dispatcher)
             server.socket.settimeout(2.0)
-            
-            self.client.send_message("/live/song/get/track_names", [])
-            server.handle_request()
-            server.server_close()
-            
-            self.connected = len(self.track_names) > 0
-            return self.connected
+            try:
+                for addr in ("/live/test", "/live/song/get/track_names"):
+                    self.client.send_message(addr, [])
+                    server.handle_request()
+            finally:
+                server.server_close()
         except Exception as e:
             print(f"Could not connect to Ableton: {e}")
-            print("Running in demo mode (no Ableton connection)")
-            self.connected = False
-            return False
-    
-    def _on_track_names(self, addr, *args):
-        self.track_names = list(args)
-        print(f"Connected to Ableton - Tracks: {self.track_names}")
-    
-    def fire_scene(self, scene_row):
-        """Fire all clips in the specified scene row."""
-        if self.connected:
-            for t in range(len(self.track_names)):
-                self.client.send_message("/live/clip_slot/fire", [t, scene_row])
-            print(f"🎵 Fired scene {scene_row}")
-        else:
-            print(f"🎵 [Demo] Would fire scene {scene_row}")
 
-    # todo: add a method to get the tempo of the current project
+        self.connected = "/live/test" in replies
+        self.track_names = replies.get("/live/song/get/track_names", [])
+        if self.connected:
+            print(f"Connected to Ableton - Tracks: {self.track_names}")
+        else:
+            print("Running in demo mode (no Ableton connection)")
+        return self.connected
+
+    def fire_scene(self, scene_index):
+        """Launch a scene (with its tempo, signature and follow actions)."""
+        if self.connected:
+            self.client.send_message("/live/scene/fire", [int(scene_index)])
+            print(f"🎵 Fired scene {scene_index}")
+        else:
+            print(f"🎵 [Demo] Would fire scene {scene_index}")
+
     def set_tempo(self, tempo):
-        """Set the tempo of the current project."""
-        self.client.send_message("/live/tempo/set", [tempo])
-    # todo: add a method to get the time signature of the current project
-    def set_time_signature(self, time_signature):
-        """Set the time signature of the current project."""
-        self.client.send_message("/live/time_signature/set", [time_signature])
+        """Set the song tempo in BPM."""
+        self.client.send_message("/live/song/set/tempo", [float(tempo)])
+
+    def set_time_signature(self, numerator, denominator=4):
+        """Set the song time signature, e.g. set_time_signature(3, 4)."""
+        self.client.send_message("/live/song/set/signature_numerator", [int(numerator)])
+        self.client.send_message("/live/song/set/signature_denominator", [int(denominator)])
