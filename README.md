@@ -73,6 +73,23 @@ acai --mode audio
 
 See [docs/README.md](docs/README.md) for flags (`--device`, `--camera`, `--analysis-interval`), on-screen controls, and analyzer limitations.
 
+### Set templates
+
+Build a Live set layout (tracks, colours, input/output routing, monitoring,
+scenes, tempo, Link) from a YAML spec in `templates/`:
+
+```bash
+acai template list
+acai template build gig      # into a new, empty set (File > New)
+```
+
+Specs: `gig`, `studio`, `av` (Max for Live / Jitter), `band`, `electronic-dj`.
+AbletonOSC cannot load devices or rename return tracks, so the build prints
+the remaining manual steps. Finish them, then File > Save Live Set As Template.
+Routing names match by substring (`LKMK3 MIDI`, `Ext. In`); anything Live
+doesn't offer is printed as a warning. Edit the wiring comments at the top of
+each spec to match your interface.
+
 ### Basic Scene Firing
 
 Fire scenes programmatically:

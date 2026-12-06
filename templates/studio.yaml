@@ -1,0 +1,26 @@
+# Writing and sketching: inputs ready to record, a resample track,
+# monitoring on Auto so armed tracks play through.
+# Wiring assumed as in gig.yaml.
+name: Studio
+song:
+  tempo: 110
+  signature: [4, 4]
+  launch_quantization: 1 bar
+  link: false
+  metronome: true
+tracks:
+  - {name: Vox, type: audio, color: red, input: [Ext. In, "1"], monitor: auto}
+  - {name: Guitar, type: audio, color: orange, input: [Ext. In, "2"], monitor: auto}
+  - {name: Minilogue, type: audio, color: yellow, input: [Ext. In, "3"], monitor: auto}
+  - {name: Minilogue MIDI, type: midi, color: yellow, input: [LKMK3 MIDI], output: [Scarlett 8i6]}
+  - {name: Keys, type: midi, color: lime, input: [LKMK3 MIDI], monitor: auto, arm: true}
+  - {name: Drums, type: midi, color: blue}
+  - {name: Bass, type: midi, color: indigo}
+  - {name: Ideas, type: audio, color: teal}
+  - {name: Resample, type: audio, color: grey, input: [Resampling], monitor: off}
+returns: [A Reverb, B Delay]
+scenes: 8
+manual:
+  - "Keys: a favourite instrument so you can play straight away"
+  - "Drums: Drum Rack with a go-to kit; Bass: instrument of choice"
+  - "Settings: buffer 128 for low latency while recording"

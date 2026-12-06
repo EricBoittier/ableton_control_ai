@@ -1,0 +1,33 @@
+# Live performance: Session view, one scene per song section.
+# A planned `acai setlist build` will fill the scenes from a set list.
+# Wiring assumed (edit to match): Scarlett in 1 vocal mic, in 2 guitar (INST),
+# in 3 minilogue (mono out); minilogue MIDI via the Scarlett's MIDI DIN ports;
+# Scarlett outs 1/2 front of house, outs 3/4 click + cues for in-ear/headphones.
+name: Gig
+song:
+  tempo: 120
+  signature: [4, 4]
+  launch_quantization: 1 bar
+  link: true
+  metronome: false
+tracks:
+  - {name: Vox, type: audio, color: red, input: [Ext. In, "1"], monitor: in}
+  - {name: Guitar, type: audio, color: orange, input: [Ext. In, "2"], monitor: in}
+  - {name: Minilogue, type: audio, color: yellow, input: [Ext. In, "3"], monitor: in}
+  - {name: Minilogue MIDI, type: midi, color: yellow, input: [LKMK3 MIDI], output: [Scarlett 8i6]}
+  - {name: Keys, type: midi, color: lime, input: [LKMK3 MIDI], monitor: auto}
+  - {name: Drums, type: midi, color: blue}
+  - {name: Bass, type: midi, color: indigo}
+  - {name: Stems, type: audio, color: teal}
+  - {name: Click + Cues, type: audio, color: grey, output: [Ext. Out, "3/4"]}
+  - {name: Visual Cues, type: midi, color: purple, output: [IAC Driver]}
+returns: [A Vocal Reverb, B Delay, C Long Space]
+scenes: 8
+manual:
+  - "Vox: EQ Eight (low cut ~100 Hz), Compressor, sends to A and B"
+  - "Guitar: amp/cab (Amp + Cabinet or your plugin); Minilogue: EQ + light compression"
+  - "Keys: an instrument rack mapped to the Launchkey knobs (8 macros)"
+  - "Drums: Drum Rack; Bass: instrument of choice"
+  - "Click + Cues: put a click/count-in clip per song here; keep it out of the mains"
+  - "Visual Cues: one MIDI note per look; Max for Live/Jitter listens on the IAC bus"
+  - "Settings: buffer 256 for gigs; check Link is on; save as Gig template"

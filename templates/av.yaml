@@ -1,0 +1,28 @@
+# Audio-visual / mixed media with Max for Live + Jitter inside Live.
+# Visual tracks hold Jitter devices; Visual Cues clips change looks in time
+# with the music. Scene names can double as visual section names.
+name: Audio-Visual
+song:
+  tempo: 120
+  signature: [4, 4]
+  launch_quantization: 1 bar
+  link: true
+  metronome: false
+tracks:
+  - {name: Vox, type: audio, color: red, input: [Ext. In, "1"], monitor: auto}
+  - {name: Guitar, type: audio, color: orange, input: [Ext. In, "2"], monitor: auto}
+  - {name: Minilogue, type: audio, color: yellow, input: [Ext. In, "3"], monitor: auto}
+  - {name: Keys, type: midi, color: lime, input: [LKMK3 MIDI], monitor: auto}
+  - {name: Drums, type: midi, color: blue}
+  - {name: Stems, type: audio, color: teal}
+  - {name: Visual Cues, type: midi, color: purple}
+  - {name: Visuals A, type: midi, color: magenta}
+  - {name: Visuals B, type: midi, color: magenta}
+  - {name: Audio Analysis, type: audio, color: grey, input: [Master], monitor: in}
+returns: [A Reverb, B Delay]
+scenes: 8
+manual:
+  - "Visuals A/B: a Max for Live Jitter device each (Vizzie modules or your own patch); route its output window to the projector screen"
+  - "Visual Cues: route its MIDI to Visuals A/B; one note per look, one clip per section"
+  - "Audio Analysis: an envelope follower / spectrum device mapped to Jitter parameters"
+  - "Map rack macros on the visual tracks to the Launchkey for live tweaking"

@@ -1,0 +1,26 @@
+# Electronic live set + DJing: two decks for tracks, live instruments on top,
+# Link on so rekordbox (or another DJ app) stays in time.
+name: Electronic + DJ
+song:
+  tempo: 124
+  signature: [4, 4]
+  launch_quantization: 1 bar
+  link: true
+  metronome: false
+tracks:
+  - {name: Deck A, type: audio, color: cyan}
+  - {name: Deck B, type: audio, color: indigo}
+  - {name: Drums, type: midi, color: blue}
+  - {name: Bass, type: midi, color: green}
+  - {name: Minilogue, type: audio, color: yellow, input: [Ext. In, "3"], monitor: in}
+  - {name: Minilogue MIDI, type: midi, color: yellow, input: [LKMK3 MIDI], output: [Scarlett 8i6]}
+  - {name: Keys, type: midi, color: lime, input: [LKMK3 MIDI], monitor: auto}
+  - {name: Mic, type: audio, color: red, input: [Ext. In, "1"], monitor: in}
+  - {name: Visual Cues, type: midi, color: purple}
+returns: [A Reverb, B Delay, C Filter FX]
+scenes: 16
+manual:
+  - "Deck A/B: assign to crossfader A and B (mixer section), warp all tracks"
+  - "Master or C: a DJ-style filter rack (one knob low-pass/high-pass) mapped to the Launchkey"
+  - "Drums: Drum Rack; Bass: instrument of choice"
+  - "Settings: Link on; in rekordbox enable Link too, so both follow one tempo"
