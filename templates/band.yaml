@@ -9,8 +9,8 @@ song:
   metronome: true
 tracks:
   - {name: In 1 Vox, type: audio, color: red, input: [Ext. In, "1"], monitor: off, arm: true}
-  - {name: In 2 Guitar, type: audio, color: orange, input: [Ext. In, "2"], monitor: off, arm: true}
-  - {name: In 3 Minilogue, type: audio, color: yellow, input: [Ext. In, "3"], monitor: off, arm: true}
+  - {name: In 2 Guitar / Minilogue, type: audio, color: orange, input: [Ext. In, "2"], monitor: off, arm: true}
+  - {name: In 3, type: audio, color: yellow, input: [Ext. In, "3"], monitor: off, arm: true}
   - {name: In 4, type: audio, color: green, input: [Ext. In, "4"], monitor: off, arm: true}
   - {name: In 5, type: audio, color: teal, input: [Ext. In, "5"], monitor: off, arm: true}
   - {name: In 6, type: audio, color: blue, input: [Ext. In, "6"], monitor: off, arm: true}

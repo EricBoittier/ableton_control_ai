@@ -71,7 +71,8 @@ class TestBuild(unittest.TestCase):
         names = [a[2] for a in live.sent if a[0] == "/live/track/set/name"]
         self.assertEqual(names, [t["name"] for t in spec["tracks"]])
         self.assertIn(("/live/track/set/input_routing_channel", 0, "1"), live.sent)
-        self.assertIn(("/live/track/set/output_routing_type", 3, "Scarlett 8i6 USB"), live.sent)
+        midi = [t["name"] for t in spec["tracks"]].index("Minilogue MIDI")
+        self.assertIn(("/live/track/set/output_routing_type", midi, "Scarlett 8i6 USB"), live.sent)
         self.assertIn(("/live/song/set/clip_trigger_quantization", 4), live.sent)
 
     def test_refuses_a_set_with_clips(self):

@@ -10,8 +10,7 @@ song:
   metronome: false
 tracks:
   - {name: Vox, type: audio, color: red, input: [Ext. In, "1"], monitor: auto}
-  - {name: Guitar, type: audio, color: orange, input: [Ext. In, "2"], monitor: auto}
-  - {name: Minilogue, type: audio, color: yellow, input: [Ext. In, "3"], monitor: auto}
+  - {name: Guitar / Minilogue, type: audio, color: orange, input: [Ext. In, "2"], monitor: auto}
   - {name: Keys, type: midi, color: lime, input: [LKMK3 MIDI], monitor: auto}
   - {name: Drums, type: midi, color: blue}
   - {name: Stems, type: audio, color: teal}
