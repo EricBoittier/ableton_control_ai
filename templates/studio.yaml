@@ -11,7 +11,7 @@ song:
 tracks:
   - {name: Vox, type: audio, color: red, input: [Ext. In, "1"], monitor: auto}
   - {name: Guitar / Minilogue, type: audio, color: orange, input: [Ext. In, "2"], monitor: auto}
-  - {name: Minilogue MIDI, type: midi, color: yellow, input: [LKMK3 MIDI], output: [Scarlett 8i6]}
+  - {name: Minilogue MIDI, type: midi, color: yellow, input: [LKMK3 MIDI], output: [LKMK3 MIDI In]}
   - {name: Keys, type: midi, color: lime, input: [LKMK3 MIDI], monitor: auto, arm: true}
   - {name: Drums, type: midi, color: blue}
   - {name: Bass, type: midi, color: indigo}

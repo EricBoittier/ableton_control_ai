@@ -13,7 +13,7 @@ tracks:
   - {name: Drums, type: midi, color: blue}
   - {name: Bass, type: midi, color: green}
   - {name: Minilogue, type: audio, color: yellow, input: [Ext. In, "2"], monitor: in}
-  - {name: Minilogue MIDI, type: midi, color: yellow, input: [LKMK3 MIDI], output: [Scarlett 8i6]}
+  - {name: Minilogue MIDI, type: midi, color: yellow, input: [LKMK3 MIDI], output: [LKMK3 MIDI In]}
   - {name: Keys, type: midi, color: lime, input: [LKMK3 MIDI], monitor: auto}
   - {name: Mic, type: audio, color: red, input: [Ext. In, "1"], monitor: in}
   - {name: Visual Cues, type: midi, color: purple}

@@ -33,7 +33,8 @@ class FakeLive:
             return [args[0], "Ext. In", "Resampling", "Master",
                     "Launchkey MK3 49 (LKMK3 MIDI Out)", "All Ins"]
         if address.endswith("output_routing_types"):
-            return [args[0], "Master", "Ext. Out", "Scarlett 8i6 USB", "IAC Driver (Bus 1)"]
+            return [args[0], "Master", "Ext. Out", "Launchkey_MK3 Output (Launchkey MK3 49 (LKMK3 DAW In))",
+                    "Launchkey MK3 49 (LKMK3 MIDI In)", "No Output"]
         if address.endswith("routing_channels"):
             return [args[0], "1", "2", "3", "4", "5", "6", "1/2", "3/4"]
         return []
@@ -72,7 +73,7 @@ class TestBuild(unittest.TestCase):
         self.assertEqual(names, [t["name"] for t in spec["tracks"]])
         self.assertIn(("/live/track/set/input_routing_channel", 0, "1"), live.sent)
         midi = [t["name"] for t in spec["tracks"]].index("Minilogue MIDI")
-        self.assertIn(("/live/track/set/output_routing_type", midi, "Scarlett 8i6 USB"), live.sent)
+        self.assertIn(("/live/track/set/output_routing_type", midi, "Launchkey MK3 49 (LKMK3 MIDI In)"), live.sent)
         self.assertIn(("/live/song/set/clip_trigger_quantization", 4), live.sent)
 
     def test_refuses_a_set_with_clips(self):
